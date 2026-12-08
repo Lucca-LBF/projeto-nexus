@@ -254,10 +254,13 @@ class HistoriasE2E(StaticLiveServerTestCase):
         self.esperar_texto(nomes[0].lower())
         self.assertIn(nomes[1].lower(), self.texto_da_pagina())
 
-    def test_h4_pagina_inicial_tem_um_unico_botao_de_descobrir(self):
+    def test_h4_botoes_de_descobrir_levam_ao_simulador(self):
+        # a home tem o botão do topo e o da chamada final, e os dois abrem o simulador
         self.abrir("/")
         botoes = self.navegador.find_elements(By.PARTIAL_LINK_TEXT, "Descobrir minha economia")
-        self.assertEqual(len(botoes), 1)
+        self.assertEqual(len(botoes), 2)
+        for botao in botoes:
+            self.assertTrue(botao.get_attribute("href").endswith("/simulador/"))
 
     def test_h3_dashboard_mostra_so_os_dados_informados(self):
         self.responder_formulario(CENARIO_POSITIVO)
@@ -306,4 +309,4 @@ class HistoriasE2E(StaticLiveServerTestCase):
         # abre o relatório sem disparar a janela de impressão
         self.abrir("/dashboard/relatorio/")
         self.esperar_texto("Como calculamos")
-        self.assertIn("pedir diagnóstico", self.texto_da_pagina())
+        self.assertIn("pedir diagnóstico", self.texto_da_pagina())
